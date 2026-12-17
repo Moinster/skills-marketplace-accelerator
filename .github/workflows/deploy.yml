@@ -1,0 +1,46 @@
+# Deploys with azd using OpenID Connect (no secrets). One-time setup: run `azd pipeline config`
+# locally, or create a federated credential yourself and set the repository variables below.
+# The app registration must already exist (run `azd up` once locally, then set ENTRA_CLIENT_ID).
+name: Deploy to Azure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "infra/**", "azure.yaml"]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    # Skipped until the repository variables are set, so a fresh copy of this repo does not fail on push.
+    if: ${{ vars.AZURE_CLIENT_ID != '' }}
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      ENTRA_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
+      ORG_NAME: ${{ vars.ORG_NAME }}
+      BRAND_COLOR: ${{ vars.BRAND_COLOR }}
+      INITIAL_ADMINS: ${{ vars.INITIAL_ADMINS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/setup-azd@v2
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign in azd
+        run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - name: Provision and deploy
+        run: |
+          azd env new "$AZURE_ENV_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --location "$AZURE_LOCATION" --no-prompt || azd env select "$AZURE_ENV_NAME"
+          azd env set ENTRA_CLIENT_ID "$ENTRA_CLIENT_ID"
+          [ -n "$ORG_NAME" ] && azd env set ORG_NAME "$ORG_NAME" || true
+          [ -n "$BRAND_COLOR" ] && azd env set BRAND_COLOR "$BRAND_COLOR" || true
+          [ -n "$INITIAL_ADMINS" ] && azd env set INITIAL_ADMINS "$INITIAL_ADMINS" || true
+          azd up --no-prompt

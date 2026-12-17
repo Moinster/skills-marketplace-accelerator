@@ -1,0 +1,20 @@
+{
+  "_comment": "Microsoft apps a skill can be installed in. Edit freely: ids appear in skill metadata (metadata.agents) and in install_skill calls. delivery = folder (copy files into a folder) or zip (upload the .zip). Check each docs link for current steps; several of these experiences are in preview.",
+  "agents": [
+    {"id": "vscode", "name": "VS Code (GitHub Copilot)", "short": "VS", "delivery": "folder", "mcp": true,
+     "install": "Project skill: copy the {slug} folder to .github/skills/{slug}/ in your repository. Personal skill: copy it to ~/.copilot/skills/{slug}/. The folder name must match the skill name. Then ask Copilot Chat in agent mode to use the skill.",
+     "docs": "https://code.visualstudio.com/docs/agent-customization/agent-skills"},
+    {"id": "m365-copilot", "name": "Microsoft 365 Copilot", "short": "M3", "delivery": "zip", "mcp": false,
+     "install": "Download {slug}.zip. Personal skill: in Microsoft 365 Copilot open Plugins, select Add and add the skill .zip (requires Microsoft Copilot Premium). Agent skill: open the agent in Agent Builder, go to the Configure tab, expand Skills, select Add and upload the complete .zip (up to 8 skills per agent, 50 MB per package).",
+     "docs": "https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills"},
+    {"id": "copilot-cowork", "name": "Copilot Cowork", "short": "CW", "delivery": "zip", "mcp": false,
+     "install": "Download {slug}.zip. In Microsoft 365 Copilot switch to Cowork, open Plugins, select Add and add the skill .zip as a personal skill. To roll a skill out to everyone, an admin packages it as a Copilot Cowork plugin and publishes it to the tenant.",
+     "docs": "https://learn.microsoft.com/en-us/plugins/build-reuse-skills"},
+    {"id": "copilot-studio", "name": "Microsoft Copilot Studio", "short": "CS", "delivery": "zip", "mcp": true,
+     "install": "Download {slug}.zip. In Copilot Studio open your agent (Microsoft Copilot harness), select the Build tab, then Skills > Add skill and upload the skill package. Test it in the Preview tab. Alternatively, add this marketplace's MCP server to the agent as a tool.",
+     "docs": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-create"},
+    {"id": "autopilot", "name": "Microsoft Autopilot", "short": "AP", "delivery": "zip", "mcp": false,
+     "install": "Download {slug}.zip. In Autopilot open Plugins, select Add > Upload skill and select the .zip. Review the skill and add it, then type / in the composer to use it. Autopilot is a Frontier preview; what you can add depends on your organization's settings.",
+     "docs": "https://learn.microsoft.com/en-us/copilot/autopilot/plugins"}
+  ]
+}

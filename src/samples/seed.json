@@ -1,0 +1,35 @@
+{
+  "_comment": "Sample content loaded on first start when SEED_SAMPLE_DATA=true. Personas and grants load only in AUTH_MODE=dev.",
+  "marketplaces": [
+    {"id": "global", "name": "{org} Global", "description": "Skills every employee can find and install.", "visibility": "public", "contribution": "open"},
+    {"id": "sales-excellence", "name": "Sales Excellence", "description": "Customer-facing skills for the sales organization.", "visibility": "restricted", "contribution": "members"},
+    {"id": "finance-ops", "name": "Finance Ops", "description": "Skills for the finance team. Restricted to Finance.", "visibility": "restricted", "contribution": "members"}
+  ],
+  "skills": [
+    {"slug": "meeting-follow-up", "marketplace": "global", "featured": true, "certified": true, "installs": 214, "likes": 31},
+    {"slug": "inbox-triage", "marketplace": "global", "featured": true, "installs": 167, "likes": 18},
+    {"slug": "pto-handoff", "marketplace": "global", "featured": true, "certified": true, "installs": 121, "likes": 22},
+    {"slug": "weekly-status-report", "marketplace": "global", "installs": 88, "likes": 9},
+    {"slug": "board-update-drafter", "marketplace": "global", "visibility": "restricted", "installs": 4, "likes": 1},
+    {"slug": "customer-meeting-prep", "marketplace": "sales-excellence", "featured": true, "installs": 63, "likes": 7},
+    {"slug": "month-end-close-checklist", "marketplace": "finance-ops", "installs": 19, "likes": 3}
+  ],
+  "author": {"oid": "00000000-0000-0000-0000-00000000a0a0", "upn": "marketplace-team@contoso.dev", "name": "Marketplace Team"},
+  "dev": {
+    "groups": {"finance-team": "6f1c2d3e-0000-4000-8000-00000000f1a1"},
+    "personas": [
+      {"upn": "admin@contoso.dev", "name": "Avery Admin", "oid": "11111111-1111-4111-8111-111111111111", "admin": true, "groups": [], "about": "Global admin: sees and manages everything"},
+      {"upn": "riley.reviewer@contoso.dev", "name": "Riley Reviewer", "oid": "22222222-2222-4222-8222-222222222222", "groups": [], "about": "Reviewer on Global; admin of Sales Excellence"},
+      {"upn": "maria.finance@contoso.dev", "name": "Maria Finance", "oid": "33333333-3333-4333-8333-333333333333", "groups": ["finance-team"], "about": "In the Finance Team group, so sees Finance Ops"},
+      {"upn": "sam.seller@contoso.dev", "name": "Sam Seller", "oid": "44444444-4444-4444-8444-444444444444", "groups": [], "about": "Individually granted Sales Excellence and one restricted skill"},
+      {"upn": "jordan.newhire@contoso.dev", "name": "Jordan Newhire", "oid": "55555555-5555-4555-8555-555555555555", "groups": [], "about": "No grants: sees public skills only"}
+    ],
+    "grants": [
+      {"scope": "marketplace", "scopeId": "global", "principalType": "user", "principalName": "riley.reviewer@contoso.dev", "role": "reviewer"},
+      {"scope": "marketplace", "scopeId": "sales-excellence", "principalType": "user", "principalName": "riley.reviewer@contoso.dev", "role": "admin"},
+      {"scope": "marketplace", "scopeId": "finance-ops", "principalType": "group", "principalId": "finance-team", "principalName": "Finance Team (group)", "role": "audience"},
+      {"scope": "marketplace", "scopeId": "sales-excellence", "principalType": "user", "principalName": "sam.seller@contoso.dev", "role": "audience", "expiresAt": "2027-12-31"},
+      {"scope": "skill", "scopeId": "board-update-drafter", "principalType": "user", "principalName": "sam.seller@contoso.dev", "role": "audience"}
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "principalId": { "value": "${AZURE_PRINCIPAL_ID}" },
+    "entraTenantId": { "value": "${ENTRA_TENANT_ID}" },
+    "entraClientId": { "value": "${ENTRA_CLIENT_ID}" },
+    "orgName": { "value": "${ORG_NAME=Contoso}" },
+    "productName": { "value": "${PRODUCT_NAME=Skills Marketplace}" },
+    "brandColor": { "value": "${BRAND_COLOR=#8a3ffc}" },
+    "logoUrl": { "value": "${LOGO_URL}" },
+    "initialAdmins": { "value": "${INITIAL_ADMINS}" },
+    "seedSampleData": { "value": "${SEED_SAMPLE_DATA=true}" },
+    "graphGroupLookup": { "value": "${GRAPH_GROUP_LOOKUP=false}" },
+    "webAppExists": { "value": "${SERVICE_WEB_RESOURCE_EXISTS=false}" },
+    "minReplicas": { "value": "${MIN_REPLICAS=1}" }
+  }
+}
